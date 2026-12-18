@@ -8,10 +8,6 @@ These applications use the current public API. They are educational examples rat
 | `02_https` | 8443 | HTTPS and certificate/key arguments |
 | `03_rest_api` | 8081 | Organized routes, JSON validation, shared state, an async timer |
 | `04_static_files` | 8084 | A public HTML/CSS/JS bundle, directory indexes, GET/HEAD, and an API |
-| `06_middleware_chain` | 8082 | Timing, request state, and short-circuiting |
-| `09_background_tasks` | 8083 | `App::spawn` with an Asio timer and an atomic counter |
-
-The HTTPS executable is now called `02_https`, not `02_hello_world`. Old build artifacts are not automatically renamed or removed.
 
 ## Build through the root presets
 
@@ -53,31 +49,6 @@ curl http://localhost:8080/
 curl http://localhost:8080/json
 ```
 
-For middleware:
-
-```sh
-./build/release/examples/06_middleware_chain/06_middleware_chain
-```
-
-```sh
-curl -i http://localhost:8082/
-curl -i http://localhost:8082/blocked
-```
-
-The first response includes trace/timing headers. The second returns 403 without invoking its route handler.
-
-The background example exposes its timer counter:
-
-```sh
-./build/release/examples/09_background_tasks/09_background_tasks
-```
-
-```sh
-curl http://localhost:8083/
-```
-
-The count increases every ten seconds. Ctrl+C requests immediate app shutdown.
-
 For `02_https`, generate local files and pass both paths as described in [HTTPS](../docs/https.md). For `03_rest_api`, see its [walkthrough](03_rest_api/README.md). The [static-files example](04_static_files/README.md) includes a ready-to-serve public bundle copied beside its executable during the build.
 
 ## Standalone builds
@@ -111,4 +82,4 @@ A standalone example has its own CMake cache. Building the library separately wi
 
 The examples register everything before `init()`. Shared state is synchronized even in per-worker mode. They use iostreams, so `std::print` support is not an extra requirement.
 
-The first two applications intentionally contain few routes. More complete patterns live in `03_rest_api` and `04_static_files` instead of being mixed into hello-world. The old realtime-chat and multipart-upload examples are not present; those APIs should not be inferred from older documentation.
+The first two applications intentionally contain few routes. More complete patterns live in `03_rest_api` and `04_static_files` instead of being mixed into hello-world.

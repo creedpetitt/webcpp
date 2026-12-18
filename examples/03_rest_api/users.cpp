@@ -8,19 +8,19 @@ namespace example {
 
 User UserStore::create(std::string name) {
     std::lock_guard lock(mutex_);
-    User user{next_id_++, std::move(name)};
+    User user{.id = next_id_++, .name = std::move(name)};
     users_.emplace(user.id, user);
     return user;
 }
 
-std::optional<User> UserStore::find(int id) const {
+std::optional<User> UserStore::find(const int id) const {
     std::lock_guard lock(mutex_);
     const auto it = users_.find(id);
     if (it == users_.end()) return std::nullopt;
     return it->second;
 }
 
-std::optional<User> UserStore::update(int id, std::string name) {
+std::optional<User> UserStore::update(const int id, std::string name) {
     std::lock_guard lock(mutex_);
     const auto it = users_.find(id);
     if (it == users_.end()) return std::nullopt;
@@ -28,7 +28,7 @@ std::optional<User> UserStore::update(int id, std::string name) {
     return it->second;
 }
 
-bool UserStore::erase(int id) {
+bool UserStore::erase(const int id) {
     std::lock_guard lock(mutex_);
     return users_.erase(id) != 0;
 }
@@ -57,32 +57,32 @@ std::string read_name(const moji::Request& req) {
 } // namespace
 
 void register_user_routes(moji::App& app, std::shared_ptr<UserStore> store) {
-    app.get("/", []() {
+    app.get("/", [](moji::Context&) {
         return moji::Json{{"service", "users example"}, {"storage", "in memory"}};
     });
 
-    app.get("/users/:id", [store](const moji::Request& req) {
-        const auto user = store->find(user_id(req));
+    app.get("/users/:id", [store](moji::Context& ctx) {
+        const auto user = store->find(user_id(ctx.request()));
         if (!user) throw moji::NotFound("User not found");
         return user_json(*user);
     });
 
-    app.post("/users", [store](const moji::Request& req, moji::Response& res) {
-        const auto user = store->create(read_name(req));
-        res.created("/users/" + std::to_string(user.id)).json(user_json(user));
+    app.post("/users", [store](moji::Context& ctx) {
+        const auto user = store->create(read_name(ctx.request()));
+        ctx.response().created("/users/" + std::to_string(user.id)).json(user_json(user));
     });
 
-    app.put("/users/:id", [store](const moji::Request& req) {
-        const auto id = user_id(req);
-        auto name = read_name(req);
+    app.put("/users/:id", [store](moji::Context& ctx) {
+        const auto id = user_id(ctx.request());
+        auto name = read_name(ctx.request());
         const auto user = store->update(id, std::move(name));
         if (!user) throw moji::NotFound("User not found");
         return user_json(*user);
     });
 
-    app.del("/users/:id", [store](const moji::Request& req, moji::Response& res) {
-        if (!store->erase(user_id(req))) throw moji::NotFound("User not found");
-        res.no_content();
+    app.del("/users/:id", [store](moji::Context& ctx) {
+        if (!store->erase(user_id(ctx.request()))) throw moji::NotFound("User not found");
+        ctx.response().no_content();
     });
 }
 

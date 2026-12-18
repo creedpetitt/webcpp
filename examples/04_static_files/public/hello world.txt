@@ -1,0 +1,4 @@
+Hello from a filename containing a space!
+
+/assets/hello%20world.txt maps to public/hello world.txt.
+The URL is split into segments before each segment is percent-decoded once.

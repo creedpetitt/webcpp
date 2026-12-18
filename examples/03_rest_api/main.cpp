@@ -20,11 +20,11 @@ int main() {
 
         moji::App app{config};
         auto next_id = std::make_shared<std::atomic<std::uint64_t>>(1);
-        app.use([next_id](moji::Request& req, moji::Response& res, moji::Next next)
+        app.use([next_id](moji::Context& ctx, moji::Next next)
                 -> moji::Async<void> {
             const auto id = next_id->fetch_add(1, std::memory_order_relaxed);
-            req.set_state("request_id", id);
-            res.header("X-Request-Id", std::to_string(id));
+            ctx.request().set_state("request_id", id);
+            ctx.response().header("X-Request-Id", std::to_string(id));
             co_await next();
         });
         example::register_user_routes(app, store);

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>moji / Static files</title>
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <a class="brand" href="/assets/" aria-label="moji home">
+        <img src="/assets/icon.svg" alt="" width="32" height="32"> moji
+      </a>
+      <span class="badge">Static files example</span>
+    </header>
+    <main>
+      <p class="eyebrow">ONE PROCESS. A COMPLETE LITTLE SITE.</p>
+      <h1>Files on disk.<br>A page in your browser.</h1>
+      <p class="intro">HTML, CSS, JavaScript, and an SVG, served by moji alongside
+        an ordinary JSON API. Everything on this page comes from your local server.</p>
+
+      <section class="files" aria-labelledby="files-title">
+        <h2 id="files-title">The public bundle</h2>
+        <a href="/assets/index.html"><span>index.html</span><small>The document</small></a>
+        <a href="/assets/styles.css"><span>styles.css</span><small>The stylesheet</small></a>
+        <a href="/assets/app.js"><span>app.js</span><small>The browser code</small></a>
+        <a href="/assets/hello%20world.txt"><span>hello world.txt</span><small>An encoded filename</small></a>
+      </section>
+
+      <section class="api" aria-labelledby="api-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">AN ORDINARY ROUTE</p><h2 id="api-title">Ask the server.</h2></div>
+          <button id="load-info" type="button">GET /api/info <span aria-hidden="true">↗</span></button>
+        </div>
+        <pre id="api-result" aria-live="polite">Click the button to fetch JSON from the same server.</pre>
+      </section>
+
+      <aside>Try <code>curl -I http://localhost:8084/assets/styles.css</code> to inspect
+        a HEAD response, or visit the <a href="/assets/guide/">directory-index example</a>.</aside>
+    </main>
+    <footer><span>Built with ordinary files and C++.</span><a href="/health">Health endpoint ↗</a></footer>
+  </div>
+</body>
+</html>

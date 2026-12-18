@@ -6,10 +6,10 @@
 int main() {
     try {
         moji::App app;
-        app.get("/", []() {
+        app.get("/", [](moji::Context&) {
             return "Hello from moji!\n";
         });
-        app.get("/json", []() {
+        app.get("/json", [](moji::Context&) {
             return moji::Json{{"message", "Hello from moji!"}};
         });
 

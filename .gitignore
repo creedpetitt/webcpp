@@ -27,9 +27,3 @@ Thumbs.db
 skills/
 bench/
 examples/02_https/certs/
-examples/04_static_files/public/app.js
-examples/04_static_files/public/guide/index.html
-examples/04_static_files/public/hello world.txt
-examples/04_static_files/public/icon.svg
-examples/04_static_files/public/index.html
-examples/04_static_files/public/styles.css

@@ -20,10 +20,10 @@ int main(int argc, char* argv[]) {
             .build();
 
         moji::App app{config};
-        app.get("/", []() {
+        app.get("/", [](moji::Context&) {
             return "Hello over HTTPS!\n";
         });
-        app.get("/json", []() {
+        app.get("/json", [](moji::Context&) {
             return moji::Json{{"message", "Hello over HTTPS!"}};
         });
 
