@@ -50,7 +50,7 @@ include(FetchContent)
 FetchContent_Declare(
     moji
     GIT_REPOSITORY https://github.com/Creed-Petitt/http_server.git
-    GIT_TAG feature/clean-up
+    GIT_TAG main
 )
 FetchContent_MakeAvailable(moji)
 
